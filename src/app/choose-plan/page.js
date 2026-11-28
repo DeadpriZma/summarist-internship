@@ -181,7 +181,7 @@ export default function ChoosePlan() {
           <div className="mx-auto w-full max-w-[1070px] py-10 bg-[#cff1e4]">
             <div className="my-8 mb-16 flex flex-col justify-between gap-8 text-sm md:flex-row bg-[#cff1e4]">
               {footerLinks.map((section) => (
-                <div key={section.title} className="relative z-10 bg-[#cff1e4]">
+                <div key={section.title} className="relative z-10 bg-[#cff1e4] px-4">
                   <h3 className="mb-4 text-lg font-semibold text-[#032b41] bg-[#cff1e4]">
                     {section.title}
                   </h3>

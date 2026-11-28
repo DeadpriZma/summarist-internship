@@ -3,10 +3,13 @@ import React from "react";
 
 import Navbar from "../components/Nav";
 import Sidebar from "../components/SideBar";
+import { usePremium } from "@/context/PremiumContext";
+
 
 
 export default function Settings() {
-  
+  const { premium, setPremium, loaded } = usePremium();
+
   return (
     <main className="w-full h-screen flex flex-col">
       <Navbar />
@@ -20,7 +23,7 @@ export default function Settings() {
             <hr className="opacity-20"/>
             <div className="p-4 flex justify-between w-full max-w-2xl mx-auto h-auto overflow-y-auto">
               <h1 className="font-bold">Subscription Plan:</h1>
-              <p>premium</p>
+              <p>{premium? "premium":"basic"}</p>
             </div>
             <hr className="opacity-20"/>
             <div className="p-4 flex justify-between w-full max-w-2xl mx-auto h-auto overflow-y-auto">

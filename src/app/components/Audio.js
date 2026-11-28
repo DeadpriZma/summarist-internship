@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
-export default function AudioDuration({ audioLink, showPlayer = false , showDuration = true}) {
+export default function AudioDuration({
+  audioLink,
+  showPlayer = false,
+  showDuration = true,
+}) {
   const [duration, setDuration] = useState(null);
+  const audioRef = useRef(null);
 
   useEffect(() => {
     const audio = new window.Audio(audioLink);
@@ -23,12 +28,24 @@ export default function AudioDuration({ audioLink, showPlayer = false , showDura
     };
   }, [audioLink]);
 
+  useEffect(() => {
+  const player = audioRef.current;
+
+  return () => {
+    if (player) {
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+    }
+  };
+}, []);
+
   return (
     <div>
       <p>{showDuration && duration}</p>
 
       {showPlayer && (
-        <audio controls className="w-full">
+        <audio ref={audioRef} controls className="w-full">
           <source src={audioLink} type="audio/mpeg" />
         </audio>
       )}

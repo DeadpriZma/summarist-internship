@@ -3,11 +3,15 @@ import Link from "next/link";
 import { usePremium } from "@/context/PremiumContext";
 
 export default function Modal({ isOpen, onClose }) {
-  const { setPremium } = usePremium(); // hooks must go above the early return
-
+  const { premium, setPremium } = usePremium();
+  
   if (!isOpen) return null;
 
   const handleGuestLogin = () => {
+    setPremium(false);
+    onClose();
+  };
+  const handleUserLogin = () => {
     setPremium(true);
     onClose();
   };
@@ -51,19 +55,19 @@ export default function Modal({ isOpen, onClose }) {
 
         <div className="flex justify-center gap-4 flex-col">
           <input
-            type="text"
+            type="text" required
             placeholder="Enter your email"
-            className="border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-gray-300 rounded py-2 px-4 text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <input
-            type="password"
+            type="password" required
             placeholder="Password"
-            className="border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4"
+            className="border text-black border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4"
           />
         </div>
 
         <div className="flex justify-center gap-4 flex-col cursor-not-allowed">
-          <button className="cursor-not-allowed rounded bg-[#2bd97c] px-6 py-2 text-[#032b41] hover:bg-[#20ba68]">
+          <button className="cursor-not-allowed rounded bg-[#2bd97c] px-6 py-2 text-[#032b41] hover:bg-[#20ba68]" onClick={handleUserLogin}>
             Login
           </button>
 

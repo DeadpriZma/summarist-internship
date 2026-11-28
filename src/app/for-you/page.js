@@ -74,7 +74,7 @@ export default function ForYou() {
             <div className="p-4 bg-green-300 flex justify-between w-full max-w-2xl mx-auto h-auto overflow-y-auto">
               {book.map((book) => (
                 <div key={book.id} className="flex justify-between">
-                  <Link href={`/Book/${book.id}`} className="flex justify-between">
+                  <Link href={`/Book/${book.id}`} className="flex sm:flex-row flex-col items-center justify-between">
                   <div className="flex flex-col justify-center m-4 p-4">
                     <h1 className="text-lg font-semibold text-[#032b41]">{book.subTitle}</h1>
                     <div className="flex flex-col justify-center m-4 p-4">
